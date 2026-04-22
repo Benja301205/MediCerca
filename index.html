@@ -1,0 +1,1032 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MediCerca — Telemedicina para LATAM</title>
+<style>
+:root {
+  --color-primary: #0891B2;
+  --color-primary-hover: #0e7490;
+  --color-primary-bg: #e0f7f4;
+  --color-dark: #1a3a5c;
+  --color-background-primary: #ffffff;
+  --color-background-secondary: #f8fafc;
+  --color-text-primary: #1a3a5c;
+  --color-text-secondary: #64748b;
+  --color-text-tertiary: #94a3b8;
+  --color-border-tertiary: #e2e8f0;
+  --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --border-radius-md: 10px;
+}
+[data-theme="dark"] {
+  --color-background-primary: #0f172a;
+  --color-background-secondary: #1e293b;
+  --color-text-primary: #f1f5f9;
+  --color-text-secondary: #94a3b8;
+  --color-text-tertiary: #64748b;
+  --color-border-tertiary: #334155;
+  --color-primary-bg: #0c3044;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;font-family:var(--font-sans);background:var(--color-background-primary);color:var(--color-text-primary)}
+.view{display:none}.view.active{display:block}
+.btn-p{background:var(--color-primary);color:#fff;border:none;padding:11px 24px;border-radius:24px;font-size:14px;font-weight:500;cursor:pointer;transition:background .2s;font-family:var(--font-sans)}
+.btn-p:hover{background:var(--color-primary-hover)}
+.btn-o{background:transparent;color:var(--color-primary);border:1.5px solid var(--color-primary);padding:10px 22px;border-radius:24px;font-size:14px;font-weight:500;cursor:pointer;font-family:var(--font-sans);transition:background .2s}
+.btn-o:hover{background:var(--color-primary-bg)}
+.btn-ghost{background:transparent;border:none;color:var(--color-text-secondary);font-size:13px;cursor:pointer;padding:4px 8px;font-family:var(--font-sans)}
+.card{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:16px;padding:1.25rem}
+.inp{width:100%;padding:10px 14px;border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-md);font-size:16px;background:var(--color-background-primary);color:var(--color-text-primary);font-family:var(--font-sans)}
+.inp:focus{outline:none;border-color:var(--color-primary)}
+.lbl{font-size:13px;font-weight:500;color:var(--color-text-secondary);margin-bottom:6px;display:block}
+.nav-link{background:none;border:none;font-size:14px;color:var(--color-text-secondary);cursor:pointer;padding:6px 10px;border-radius:8px;font-family:var(--font-sans);transition:all .2s}
+.nav-link:hover{color:var(--color-primary);background:var(--color-background-secondary)}
+.nav-link.act{color:var(--color-primary);background:var(--color-primary-bg)}
+.prog-bar{height:4px;background:var(--color-primary-bg);border-radius:2px;overflow:hidden;margin-bottom:1.5rem}
+.prog-fill{height:4px;background:var(--color-primary);border-radius:2px;transition:width .4s ease}
+.sym-btn{background:var(--color-background-secondary);border:0.5px solid var(--color-border-tertiary);border-radius:20px;padding:8px 14px;font-size:13px;cursor:pointer;color:var(--color-text-primary);font-family:var(--font-sans);transition:all .2s;min-height:44px}
+.sym-btn:hover{border-color:var(--color-primary);color:var(--color-primary)}
+.sym-btn.sel{background:var(--color-primary-bg);border-color:var(--color-primary);color:var(--color-primary-hover);font-weight:500}
+.int-btn{width:48px;height:48px;border-radius:50%;background:var(--color-background-secondary);border:0.5px solid var(--color-border-tertiary);font-size:15px;cursor:pointer;color:var(--color-text-primary);font-weight:500;font-family:var(--font-sans);transition:all .2s}
+.int-btn.sel{background:var(--color-primary);color:#fff;border-color:var(--color-primary)}
+.tab-pill{padding:7px 16px;border-radius:20px;border:none;font-size:13px;font-weight:500;cursor:pointer;background:transparent;color:var(--color-text-secondary);font-family:var(--font-sans);transition:all .2s;min-height:44px}
+.tab-pill.act{background:var(--color-primary);color:#fff}
+.dtab{padding:10px 14px;font-size:13px;border:none;background:transparent;cursor:pointer;border-bottom:2px solid transparent;color:var(--color-text-secondary);font-weight:500;font-family:var(--font-sans);transition:all .2s}
+.dtab.act{border-bottom:2px solid var(--color-primary);color:var(--color-primary)}
+.metric{background:var(--color-background-secondary);border-radius:10px;padding:.875rem 1rem}
+.badge{display:inline-block;font-size:11px;font-weight:500;padding:3px 9px;border-radius:20px}
+.bg{background:#e0f7f4;color:#0e7490}
+.br{background:#fee2e2;color:#b91c1c}
+.ba{background:#fef9c3;color:#a16207}
+.bb{background:#e0f2fe;color:#0369a1}
+.bgreen{background:#dcfce7;color:#15803d}
+.chat-bot{background:var(--color-primary-bg);border-radius:14px 14px 14px 2px;padding:10px 14px;max-width:82%;font-size:13px;color:var(--color-primary-hover);line-height:1.6}
+.chat-user{background:var(--color-background-secondary);border-radius:14px 14px 2px 14px;padding:10px 14px;max-width:82%;align-self:flex-end;font-size:13px;color:var(--color-text-primary);line-height:1.6;border:0.5px solid var(--color-border-tertiary)}
+.doc-card{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:12px;padding:1rem;display:flex;flex-direction:column;gap:10px;transition:border-color .2s}
+.doc-card:hover{border-color:var(--color-primary)}
+.err{font-size:12px;color:#dc2626;display:none;margin-bottom:8px}
+
+/* NAVBAR */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;justify-content:space-between;align-items:center;padding:.75rem 1.5rem;border-bottom:0.5px solid var(--color-border-tertiary);background:var(--color-background-primary)}
+.nav-logo{display:flex;align-items:center;gap:8px;cursor:pointer;text-decoration:none}
+.nav-logo-icon{width:32px;height:32px;background:var(--color-primary);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:700;color:#fff;flex-shrink:0}
+.nav-links{display:flex;gap:2px}
+.nav-right{display:flex;align-items:center;gap:8px}
+.nav-theme{background:none;border:0.5px solid var(--color-border-tertiary);border-radius:8px;padding:6px 8px;cursor:pointer;color:var(--color-text-secondary);display:flex;align-items:center}
+body{padding-top:57px}
+
+/* HAMBURGER */
+.nav-burger{display:none;background:none;border:none;cursor:pointer;padding:6px;color:var(--color-text-primary)}
+@media(max-width:640px){
+  .nav-links{display:none;flex-direction:column;position:absolute;top:57px;left:0;right:0;background:var(--color-background-primary);border-bottom:0.5px solid var(--color-border-tertiary);padding:.5rem 1rem}
+  .nav-links.open{display:flex}
+  .nav-burger{display:flex;align-items:center}
+  .nav-right .btn-o,.nav-right .btn-p{padding:7px 12px;font-size:12px}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo" onclick="navTo('home')">
+    <div class="nav-logo-icon">M</div>
+    <span style="font-size:15px;font-weight:600;color:var(--color-primary)">MEDI</span><span style="font-size:15px;font-weight:600;color:var(--color-dark)">CERCA</span>
+  </div>
+  <div class="nav-links" id="nav-links">
+    <button class="nav-link act" id="nl-home" onclick="navTo('home')">Inicio</button>
+    <button class="nav-link" id="nl-especialistas" onclick="navTo('especialistas')">Especialistas</button>
+    <button class="nav-link" id="nl-triage" onclick="navTo('triage')">Triage IA</button>
+    <button class="nav-link" id="nl-dashboard" onclick="navTo('dashboard')">Dashboard</button>
+  </div>
+  <div class="nav-right">
+    <button class="nav-theme" onclick="toggleTheme()" aria-label="Cambiar tema">
+      <svg id="icon-theme" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+    </button>
+    <div id="nav-auth" style="display:flex;gap:8px">
+      <button class="btn-o" style="padding:7px 16px;font-size:13px" onclick="showV('login')">Iniciar sesión</button>
+      <button class="btn-p" style="padding:7px 16px;font-size:13px" onclick="showV('register')">Registrarse</button>
+    </div>
+    <div id="nav-user" style="display:none;align-items:center;gap:10px">
+      <span style="font-size:13px;color:var(--color-text-secondary)" id="nav-hi"></span>
+      <div id="nav-av" style="width:34px;height:34px;border-radius:50%;background:var(--color-primary);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600;color:#fff;cursor:pointer" onclick="navTo('perfil')" aria-label="Ver perfil"></div>
+      <button class="btn-ghost" onclick="logout()">Salir</button>
+    </div>
+    <button class="nav-burger" id="nav-burger" onclick="toggleMenu()" aria-label="Menú">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+  </div>
+</nav>
+
+<!-- HOME -->
+<div class="view active" id="view-home">
+  <section style="padding:3rem 1.5rem 1.5rem;text-align:center;max-width:600px;margin:0 auto">
+    <span style="display:inline-block;background:var(--color-primary-bg);color:var(--color-primary-hover);font-size:12px;font-weight:500;padding:5px 16px;border-radius:20px;margin-bottom:16px">Telemedicina inteligente para toda América Latina</span>
+    <h1 style="font-size:clamp(22px,5vw,32px);font-weight:600;line-height:1.3;color:var(--color-dark);margin-bottom:1rem">Atención médica de calidad,<br>estés donde estés.</h1>
+    <p style="font-size:15px;color:var(--color-text-secondary);max-width:460px;margin:0 auto 1.75rem;line-height:1.75">Consultá con médicos o con nuestra <span style="color:var(--color-primary);font-weight:500">IA médica</span> en cualquier momento. Disponible en 20 países de LATAM.</p>
+    <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+      <button class="btn-p" onclick="requireAuth('especialistas')">Nueva consulta</button>
+      <button class="btn-o" onclick="navTo('triage')">Hacer triage IA</button>
+    </div>
+  </section>
+  <div style="background:var(--color-background-secondary);padding:1rem 1.5rem;display:flex;justify-content:space-around;flex-wrap:wrap;gap:1rem;border-top:0.5px solid var(--color-border-tertiary);border-bottom:0.5px solid var(--color-border-tertiary)">
+    <div style="text-align:center"><p style="font-size:20px;font-weight:600;color:var(--color-primary)">+500K</p><p style="font-size:12px;color:var(--color-text-secondary)">Pacientes</p></div>
+    <div style="text-align:center"><p style="font-size:20px;font-weight:600;color:var(--color-primary)">12.400</p><p style="font-size:12px;color:var(--color-text-secondary)">Médicos</p></div>
+    <div style="text-align:center"><p style="font-size:20px;font-weight:600;color:var(--color-primary)">&lt;10 min</p><p style="font-size:12px;color:var(--color-text-secondary)">Espera</p></div>
+    <div style="text-align:center"><p style="font-size:20px;font-weight:600;color:var(--color-primary)">4.8 ★</p><p style="font-size:12px;color:var(--color-text-secondary)">Valoración</p></div>
+    <div style="text-align:center"><p style="font-size:20px;font-weight:600;color:var(--color-primary)">20 países</p><p style="font-size:12px;color:var(--color-text-secondary)">Toda LATAM</p></div>
+  </div>
+  <section style="padding:2rem 1.5rem">
+    <p style="text-align:center;font-size:18px;font-weight:600;margin-bottom:1.25rem;color:var(--color-text-primary)">¿Cómo funciona?</p>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;max-width:700px;margin:0 auto">
+      <div class="card" style="text-align:center"><div style="width:40px;height:40px;border-radius:50%;background:var(--color-primary-bg);display:flex;align-items:center;justify-content:center;margin:0 auto 10px;font-weight:600;color:var(--color-primary);font-size:15px">1</div><p style="font-weight:500;font-size:13px;margin-bottom:5px">Hacés el triage IA</p><p style="font-size:12px;color:var(--color-text-secondary);line-height:1.6">Describís síntomas, la IA evalúa urgencia</p></div>
+      <div class="card" style="text-align:center"><div style="width:40px;height:40px;border-radius:50%;background:var(--color-primary-bg);display:flex;align-items:center;justify-content:center;margin:0 auto 10px;font-weight:600;color:var(--color-primary);font-size:15px">2</div><p style="font-weight:500;font-size:13px;margin-bottom:5px">Elegís especialista</p><p style="font-size:12px;color:var(--color-text-secondary);line-height:1.6">La IA sugiere el perfil adecuado</p></div>
+      <div class="card" style="text-align:center"><div style="width:40px;height:40px;border-radius:50%;background:var(--color-primary-bg);display:flex;align-items:center;justify-content:center;margin:0 auto 10px;font-weight:600;color:var(--color-primary);font-size:15px">3</div><p style="font-weight:500;font-size:13px;margin-bottom:5px">Consulta médica</p><p style="font-size:12px;color:var(--color-text-secondary);line-height:1.6">Video, chat o voz en minutos</p></div>
+      <div class="card" style="text-align:center"><div style="width:40px;height:40px;border-radius:50%;background:var(--color-primary-bg);display:flex;align-items:center;justify-content:center;margin:0 auto 10px;font-weight:600;color:var(--color-primary);font-size:15px">4</div><p style="font-weight:500;font-size:13px;margin-bottom:5px">Historial automático</p><p style="font-size:12px;color:var(--color-text-secondary);line-height:1.6">Receta y resumen generados por IA</p></div>
+    </div>
+  </section>
+  <section style="padding:0 1.5rem 2.5rem">
+    <p style="text-align:center;font-size:13px;color:var(--color-text-tertiary);margin-bottom:12px">Disponible en</p>
+    <div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center" id="home-paises"></div>
+  </section>
+</div>
+
+<!-- REGISTER -->
+<div class="view" id="view-register">
+  <div style="max-width:460px;margin:2rem auto;padding:0 1.25rem 3rem">
+    <div style="text-align:center;margin-bottom:1.5rem">
+      <div style="width:48px;height:48px;background:var(--color-primary);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:700;color:#fff;margin:0 auto 10px">M</div>
+      <h2 style="font-size:20px;font-weight:600;color:var(--color-dark);margin-bottom:4px">Crear tu cuenta</h2>
+      <p style="font-size:13px;color:var(--color-text-secondary)">Es gratis. Empezá a cuidar tu salud hoy.</p>
+    </div>
+    <div class="prog-bar"><div class="prog-fill" id="reg-prog" style="width:25%"></div></div>
+    <p style="font-size:12px;color:var(--color-text-tertiary);text-align:right;margin-bottom:1rem" id="reg-lbl">Paso 1 de 4</p>
+    <div id="rs1">
+      <p style="font-size:15px;font-weight:600;margin-bottom:1rem">Tus datos personales</p>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px">
+        <div><label class="lbl">Nombre</label><input class="inp" id="r-nom" placeholder="Ej: Ana"></div>
+        <div><label class="lbl">Apellido</label><input class="inp" id="r-ape" placeholder="Ej: García"></div>
+      </div>
+      <div style="margin-bottom:12px"><label class="lbl">Fecha de nacimiento</label><input class="inp" id="r-fec" type="date"></div>
+      <div style="margin-bottom:12px"><label class="lbl">Sexo biológico</label>
+        <select class="inp" id="r-sex"><option value="">Seleccioná</option><option>Femenino</option><option>Masculino</option><option>Prefiero no especificar</option></select>
+      </div>
+      <p class="err" id="e1">Completá todos los campos.</p>
+      <button class="btn-p" style="width:100%" onclick="rNext(1)">Continuar</button>
+      <p style="text-align:center;font-size:13px;color:var(--color-text-secondary);margin-top:12px">¿Ya tenés cuenta? <span style="color:var(--color-primary);cursor:pointer" onclick="showV('login')">Iniciá sesión</span></p>
+    </div>
+    <div id="rs2" style="display:none">
+      <p style="font-size:15px;font-weight:600;margin-bottom:1rem">¿Desde dónde nos consultás?</p>
+      <div style="margin-bottom:12px"><label class="lbl">País</label>
+        <select class="inp" id="r-pais" onchange="loadCob()"><option value="">Seleccioná tu país</option></select>
+      </div>
+      <div style="margin-bottom:12px"><label class="lbl">Ciudad</label><input class="inp" id="r-ciu" placeholder="Tu ciudad o provincia"></div>
+      <div style="margin-bottom:12px"><label class="lbl">Cobertura / seguro médico</label>
+        <select class="inp" id="r-cob"><option value="">Seleccioná tu país primero</option></select>
+      </div>
+      <div id="r-cob-num-wrap" style="display:none;margin-bottom:12px"><label class="lbl">Número de afiliado (opcional)</label><input class="inp" id="r-cob-num" placeholder="Ej: 123456789"></div>
+      <p class="err" id="e2">Seleccioná país y ciudad.</p>
+      <div style="display:flex;gap:8px"><button class="btn-o" style="flex:1" onclick="rBack(1)">Atrás</button><button class="btn-p" style="flex:2" onclick="rNext(2)">Continuar</button></div>
+    </div>
+    <div id="rs3" style="display:none">
+      <p style="font-size:15px;font-weight:600;margin-bottom:.5rem">Tu información de salud</p>
+      <p style="font-size:13px;color:var(--color-text-secondary);margin-bottom:1rem">Opcional — podés completarlo después desde tu perfil.</p>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px">
+        <div><label class="lbl">Grupo sanguíneo</label>
+          <select class="inp" id="r-sang"><option value="">No sé</option><option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>AB+</option><option>AB-</option><option>O+</option><option>O-</option></select>
+        </div>
+        <div><label class="lbl">Altura (cm)</label><input class="inp" id="r-alt" type="number" placeholder="Ej: 165"></div>
+      </div>
+      <div style="margin-bottom:12px"><label class="lbl">Alergias conocidas</label><input class="inp" id="r-ale" placeholder="Ej: penicilina, aspirina"></div>
+      <div style="margin-bottom:12px"><label class="lbl">Condiciones crónicas</label><input class="inp" id="r-cro" placeholder="Ej: diabetes, hipertensión"></div>
+      <div style="margin-bottom:12px"><label class="lbl">Medicación actual</label><input class="inp" id="r-med" placeholder="Ej: metformina 500mg"></div>
+      <div style="display:flex;gap:8px"><button class="btn-o" style="flex:1" onclick="rBack(2)">Atrás</button><button class="btn-p" style="flex:2" onclick="rNext(3)">Continuar</button></div>
+    </div>
+    <div id="rs4" style="display:none">
+      <p style="font-size:15px;font-weight:600;margin-bottom:1rem">Creá tu acceso</p>
+      <div style="margin-bottom:12px"><label class="lbl">Email</label><input class="inp" id="r-em" type="email" placeholder="tu@email.com"></div>
+      <div style="margin-bottom:12px"><label class="lbl">Contraseña</label><input class="inp" id="r-pw" type="password" placeholder="Mínimo 8 caracteres"></div>
+      <div style="margin-bottom:16px"><label class="lbl">Confirmar contraseña</label><input class="inp" id="r-pw2" type="password" placeholder="Repetí la contraseña"></div>
+      <label style="display:flex;align-items:flex-start;gap:8px;font-size:13px;color:var(--color-text-secondary);cursor:pointer;margin-bottom:16px">
+        <input type="checkbox" id="r-ter" style="margin-top:2px;accent-color:var(--color-primary)">
+        <span>Acepto los <span style="color:var(--color-primary)">términos de uso</span> y la <span style="color:var(--color-primary)">política de privacidad</span>. Mis datos de salud son tratados conforme a la normativa de mi país.</span>
+      </label>
+      <p class="err" id="e4"></p>
+      <div style="display:flex;gap:8px"><button class="btn-o" style="flex:1" onclick="rBack(3)">Atrás</button><button class="btn-p" style="flex:2" onclick="rFinish()">Crear cuenta</button></div>
+    </div>
+  </div>
+</div>
+
+<!-- LOGIN -->
+<div class="view" id="view-login">
+  <div style="max-width:380px;margin:2.5rem auto;padding:0 1.25rem 3rem">
+    <div style="text-align:center;margin-bottom:1.5rem">
+      <div style="width:48px;height:48px;background:var(--color-primary);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:700;color:#fff;margin:0 auto 10px">M</div>
+      <h2 style="font-size:20px;font-weight:600;color:var(--color-dark)">Bienvenido de vuelta</h2>
+    </div>
+    <div style="margin-bottom:12px"><label class="lbl">Email</label><input class="inp" id="l-em" type="email" placeholder="tu@email.com" onkeydown="if(event.key==='Enter')doLogin()"></div>
+    <div style="margin-bottom:16px"><label class="lbl">Contraseña</label><input class="inp" id="l-pw" type="password" placeholder="Tu contraseña" onkeydown="if(event.key==='Enter')doLogin()"></div>
+    <p class="err" id="e-log" style="display:none">Email o contraseña incorrectos.</p>
+    <button class="btn-p" style="width:100%" onclick="doLogin()">Ingresar</button>
+    <div style="border-top:0.5px solid var(--color-border-tertiary);margin-top:1.25rem;padding-top:1rem;text-align:center">
+      <p style="font-size:12px;color:var(--color-text-tertiary);margin-bottom:8px">Acceso rápido demo</p>
+      <button class="btn-o" style="font-size:13px;padding:8px 20px" onclick="demoLogin()">Entrar como Ana (demo)</button>
+    </div>
+    <p style="text-align:center;font-size:13px;color:var(--color-text-secondary);margin-top:14px">¿No tenés cuenta? <span style="color:var(--color-primary);cursor:pointer" onclick="showV('register')">Registrate gratis</span></p>
+  </div>
+</div>
+
+<!-- PERFIL -->
+<div class="view" id="view-perfil">
+  <div style="max-width:520px;margin:1.5rem auto;padding:0 1.25rem 3rem">
+    <div class="card" style="margin-bottom:12px">
+      <div style="display:flex;align-items:center;gap:14px;margin-bottom:1rem">
+        <div id="pav" style="width:58px;height:58px;border-radius:50%;background:var(--color-primary);display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:600;color:#fff;flex-shrink:0"></div>
+        <div>
+          <p style="font-size:17px;font-weight:600" id="p-nom"></p>
+          <p style="font-size:13px;color:var(--color-text-secondary)" id="p-em"></p>
+          <span class="badge bg" style="margin-top:5px">Plan Gratis</span>
+        </div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:13px">
+        <div style="background:var(--color-background-secondary);border-radius:8px;padding:10px"><p style="color:var(--color-text-tertiary);font-size:11px;margin-bottom:3px">País</p><p id="p-pais" style="font-weight:500"></p></div>
+        <div style="background:var(--color-background-secondary);border-radius:8px;padding:10px"><p style="color:var(--color-text-tertiary);font-size:11px;margin-bottom:3px">Ciudad</p><p id="p-ciu" style="font-weight:500"></p></div>
+        <div style="background:var(--color-background-secondary);border-radius:8px;padding:10px"><p style="color:var(--color-text-tertiary);font-size:11px;margin-bottom:3px">Cobertura</p><p id="p-cob" style="font-weight:500"></p></div>
+        <div style="background:var(--color-background-secondary);border-radius:8px;padding:10px"><p style="color:var(--color-text-tertiary);font-size:11px;margin-bottom:3px">Grupo sanguíneo</p><p id="p-sang" style="font-weight:500"></p></div>
+      </div>
+    </div>
+    <div class="card" style="margin-bottom:12px">
+      <p style="font-size:14px;font-weight:600;margin-bottom:10px">Historial clínico</p>
+      <div style="font-size:13px;display:flex;flex-direction:column;gap:6px">
+        <div style="display:flex;justify-content:space-between"><span style="color:var(--color-text-secondary)">Alergias</span><span id="p-ale" style="font-weight:500;text-align:right;max-width:60%"></span></div>
+        <div style="display:flex;justify-content:space-between;border-top:0.5px solid var(--color-border-tertiary);padding-top:6px"><span style="color:var(--color-text-secondary)">Condiciones</span><span id="p-cro" style="font-weight:500;text-align:right;max-width:60%"></span></div>
+        <div style="display:flex;justify-content:space-between;border-top:0.5px solid var(--color-border-tertiary);padding-top:6px"><span style="color:var(--color-text-secondary)">Medicación</span><span id="p-med" style="font-weight:500;text-align:right;max-width:60%"></span></div>
+      </div>
+    </div>
+    <div style="display:flex;gap:8px">
+      <button class="btn-p" style="flex:1" onclick="navTo('especialistas')">Nueva consulta</button>
+      <button class="btn-o" style="flex:1" onclick="navTo('historial')">Ver historial</button>
+    </div>
+  </div>
+</div>
+
+<!-- ESPECIALISTAS -->
+<div class="view" id="view-especialistas">
+  <div style="padding:1.25rem;max-width:900px;margin:0 auto">
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:1.25rem">
+      <button class="tab-pill act" onclick="fDocs('Todos',this)">Todos</button>
+      <button class="tab-pill" onclick="fDocs('Clínica médica',this)">Clínica médica</button>
+      <button class="tab-pill" onclick="fDocs('Pediatría',this)">Pediatría</button>
+      <button class="tab-pill" onclick="fDocs('Cardiología',this)">Cardiología</button>
+      <button class="tab-pill" onclick="fDocs('Dermatología',this)">Dermatología</button>
+      <button class="tab-pill" onclick="fDocs('Psicología',this)">Psicología</button>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px" id="docs-grid"></div>
+  </div>
+</div>
+
+<!-- TRIAGE IA -->
+<div class="view" id="view-triage">
+  <div style="padding:1.5rem;max-width:600px;margin:0 auto">
+    <div style="display:flex;align-items:center;gap:8px;margin-bottom:2rem">
+      <div id="sd1" style="width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;background:var(--color-primary);color:#fff;flex-shrink:0;transition:all .3s">1</div>
+      <div style="flex:1;height:2px;background:var(--color-border-tertiary);border-radius:1px"></div>
+      <div id="sd2" style="width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;background:var(--color-background-secondary);color:var(--color-text-tertiary);flex-shrink:0;transition:all .3s">2</div>
+      <div style="flex:1;height:2px;background:var(--color-border-tertiary);border-radius:1px"></div>
+      <div id="sd3" style="width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;background:var(--color-background-secondary);color:var(--color-text-tertiary);flex-shrink:0;transition:all .3s">3</div>
+      <div style="flex:1;height:2px;background:var(--color-border-tertiary);border-radius:1px"></div>
+      <div id="sd4" style="width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;background:var(--color-background-secondary);color:var(--color-text-tertiary);flex-shrink:0;transition:all .3s">R</div>
+    </div>
+
+    <div id="ts1">
+      <p style="font-size:16px;font-weight:600;margin-bottom:4px">¿Qué síntomas tenés?</p>
+      <p style="font-size:13px;color:var(--color-text-secondary);margin-bottom:1rem">Seleccioná todos los que apliquen</p>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:1rem">
+        <button class="sym-btn" onclick="tSym(this,'Dolor de cabeza')">Dolor de cabeza</button>
+        <button class="sym-btn" onclick="tSym(this,'Fiebre')">Fiebre</button>
+        <button class="sym-btn" onclick="tSym(this,'Tos')">Tos</button>
+        <button class="sym-btn" onclick="tSym(this,'Dolor de pecho')">Dolor de pecho</button>
+        <button class="sym-btn" onclick="tSym(this,'Dificultad para respirar')">Dificultad para respirar</button>
+        <button class="sym-btn" onclick="tSym(this,'Náuseas o vómitos')">Náuseas / vómitos</button>
+        <button class="sym-btn" onclick="tSym(this,'Dolor abdominal')">Dolor abdominal</button>
+        <button class="sym-btn" onclick="tSym(this,'Mareos')">Mareos</button>
+        <button class="sym-btn" onclick="tSym(this,'Erupciones en la piel')">Erupciones en la piel</button>
+        <button class="sym-btn" onclick="tSym(this,'Dolor de garganta')">Dolor de garganta</button>
+        <button class="sym-btn" onclick="tSym(this,'Pérdida de conciencia')">Pérdida de conciencia</button>
+      </div>
+      <textarea id="tfree" placeholder="O describí lo que sentís..." style="width:100%;height:70px;font-size:14px;padding:10px;border-radius:var(--border-radius-md);border:0.5px solid var(--color-border-tertiary);resize:none;background:var(--color-background-primary);color:var(--color-text-primary);font-family:var(--font-sans);margin-bottom:1rem"></textarea>
+      <button class="btn-p" onclick="tgo2()">Continuar</button>
+      <p class="err" id="te1" style="margin-top:6px">Seleccioná un síntoma o describí lo que sentís.</p>
+    </div>
+
+    <div id="ts2" style="display:none">
+      <p style="font-size:16px;font-weight:600;margin-bottom:4px">¿Desde cuándo?</p>
+      <p style="font-size:13px;color:var(--color-text-secondary);margin-bottom:1rem">Ayuda a evaluar la evolución del cuadro</p>
+      <div style="display:flex;flex-direction:column;gap:12px;margin-bottom:1.5rem">
+        <label style="display:flex;align-items:center;gap:10px;cursor:pointer;font-size:14px;min-height:44px"><input type="radio" name="ttiempo" value="horas" style="accent-color:var(--color-primary)"> Menos de 24 horas</label>
+        <label style="display:flex;align-items:center;gap:10px;cursor:pointer;font-size:14px;min-height:44px"><input type="radio" name="ttiempo" value="dias" style="accent-color:var(--color-primary)"> Entre 1 y 3 días</label>
+        <label style="display:flex;align-items:center;gap:10px;cursor:pointer;font-size:14px;min-height:44px"><input type="radio" name="ttiempo" value="semana" style="accent-color:var(--color-primary)"> Más de una semana</label>
+        <label style="display:flex;align-items:center;gap:10px;cursor:pointer;font-size:14px;min-height:44px"><input type="radio" name="ttiempo" value="cronico" style="accent-color:var(--color-primary)"> Crónico / recurrente</label>
+      </div>
+      <div style="display:flex;gap:8px">
+        <button class="btn-o" onclick="tGoS(1)">Atrás</button>
+        <button class="btn-p" onclick="tgo3()">Continuar</button>
+      </div>
+      <p class="err" id="te2" style="margin-top:6px">Seleccioná una opción.</p>
+    </div>
+
+    <div id="ts3" style="display:none">
+      <p style="font-size:16px;font-weight:600;margin-bottom:4px">¿Qué tan intenso es?</p>
+      <p style="font-size:13px;color:var(--color-text-secondary);margin-bottom:1.25rem">Escala del 1 (leve) al 5 (muy intenso)</p>
+      <div style="display:flex;gap:10px;justify-content:center;margin-bottom:1rem">
+        <button class="int-btn" id="ib1" onclick="setInt(1)">1</button>
+        <button class="int-btn" id="ib2" onclick="setInt(2)">2</button>
+        <button class="int-btn" id="ib3" onclick="setInt(3)">3</button>
+        <button class="int-btn" id="ib4" onclick="setInt(4)">4</button>
+        <button class="int-btn" id="ib5" onclick="setInt(5)">5</button>
+      </div>
+      <p id="ilabel" style="text-align:center;font-size:13px;color:var(--color-text-secondary);margin-bottom:1.5rem">Seleccioná un valor</p>
+      <div style="display:flex;gap:8px">
+        <button class="btn-o" onclick="tGoS(2)">Atrás</button>
+        <button class="btn-p" onclick="tCalc()">Analizar con IA</button>
+      </div>
+      <p class="err" id="te3" style="margin-top:6px">Seleccioná la intensidad.</p>
+    </div>
+
+    <div id="ts4" style="display:none">
+      <div id="tproc" style="display:none;margin-bottom:1.5rem;text-align:center">
+        <p style="font-size:13px;color:var(--color-text-secondary);margin-bottom:10px">Analizando síntomas con IA...</p>
+        <div style="width:100%;height:4px;background:var(--color-background-secondary);border-radius:2px;overflow:hidden">
+          <div id="tpbar" style="height:4px;background:var(--color-primary);width:0%;border-radius:2px;transition:width 1.6s ease"></div>
+        </div>
+      </div>
+      <div id="tres" style="display:none">
+        <div id="turg" style="margin-bottom:1rem"></div>
+        <div class="card" style="margin-bottom:10px"><p style="font-size:12px;color:var(--color-text-tertiary);margin-bottom:5px">Especialista sugerido</p><p style="font-size:17px;font-weight:600" id="tspec"></p></div>
+        <div class="card" style="margin-bottom:10px"><p style="font-size:12px;color:var(--color-text-tertiary);margin-bottom:5px">Evaluación preliminar</p><p style="font-size:14px;line-height:1.7" id="teval"></p></div>
+        <div class="card" style="margin-bottom:1.5rem;background:var(--color-primary-bg);border-color:var(--color-primary)"><p style="font-size:12px;color:var(--color-primary-hover);font-weight:600;margin-bottom:4px">Aviso importante</p><p style="font-size:13px;color:#0c4a6e;line-height:1.6">Evaluación orientativa. El diagnóstico y prescripción son siempre responsabilidad del médico tratante.</p></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button class="btn-p" onclick="requireAuth('especialistas')">Buscar especialista</button>
+          <button class="btn-o" onclick="tReset()">Nuevo triage</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- HISTORIAL -->
+<div class="view" id="view-historial">
+  <div style="padding:1.5rem;max-width:560px;margin:0 auto">
+    <p style="font-size:17px;font-weight:600;margin-bottom:1.25rem">Mi historial clínico</p>
+    <div id="hist-content"></div>
+  </div>
+</div>
+
+<!-- CONSULTA (reserva) -->
+<div class="view" id="view-consulta">
+  <div style="max-width:480px;margin:1.5rem auto;padding:0 1.25rem 3rem">
+    <div class="card" style="margin-bottom:12px">
+      <div style="display:flex;align-items:center;gap:12px;margin-bottom:1rem">
+        <div id="c-av" style="width:54px;height:54px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:600;flex-shrink:0"></div>
+        <div>
+          <p style="font-size:15px;font-weight:600" id="c-nom"></p>
+          <p style="font-size:13px;color:var(--color-text-secondary)" id="c-esp"></p>
+          <p style="font-size:12px;color:#16a34a">Disponible ahora</p>
+        </div>
+        <span id="c-rat" style="margin-left:auto;font-size:13px;color:#f59e0b;font-weight:500"></span>
+      </div>
+      <div style="background:var(--color-background-secondary);border-radius:10px;padding:12px;margin-bottom:12px">
+        <p style="font-size:13px;font-weight:500;margin-bottom:8px">Tipo de consulta</p>
+        <div style="display:flex;gap:8px">
+          <button class="sym-btn sel" id="ct-v" onclick="sCT('v')">Video</button>
+          <button class="sym-btn" id="ct-c" onclick="sCT('c')">Chat</button>
+          <button class="sym-btn" id="ct-o" onclick="sCT('o')">Voz</button>
+        </div>
+      </div>
+      <div style="margin-bottom:12px"><label class="lbl">Motivo de consulta</label><textarea class="inp" id="c-mot" style="height:60px;resize:none" placeholder="Describí brevemente qué te pasa..."></textarea></div>
+      <button class="btn-p" style="width:100%" onclick="startConsulta()">Iniciar consulta</button>
+    </div>
+    <button class="btn-ghost" style="width:100%;text-align:center" onclick="navTo('especialistas')">Volver al listado</button>
+  </div>
+</div>
+
+<!-- EN CONSULTA -->
+<div class="view" id="view-en-consulta">
+  <div style="max-width:500px;margin:1.5rem auto;padding:0 1.25rem 3rem">
+    <div class="card" style="margin-bottom:12px">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem">
+        <p style="font-size:13px;color:var(--color-text-secondary)">Consulta en curso</p>
+        <span style="background:#fee2e2;color:#dc2626;font-size:12px;font-weight:600;padding:4px 12px;border-radius:20px" id="ec-timer">00:00</span>
+      </div>
+      <div style="background:#1a1a2e;border-radius:12px;padding:1.5rem;margin-bottom:1rem;display:flex;align-items:center;justify-content:center;min-height:120px">
+        <div style="text-align:center">
+          <div style="width:56px;height:56px;border-radius:50%;background:#2d4a6b;margin:0 auto 8px;display:flex;align-items:center;justify-content:center">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#7eb3d4" stroke-width="1.5"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          </div>
+          <p style="font-size:13px;color:#fff" id="ec-nom"></p>
+          <p style="font-size:11px;color:rgba(255,255,255,.6)" id="ec-esp"></p>
+        </div>
+      </div>
+      <div style="display:flex;justify-content:center;gap:14px">
+        <button style="width:44px;height:44px;border-radius:50%;background:var(--color-primary-bg);border:none;display:flex;align-items:center;justify-content:center;cursor:pointer" aria-label="Micrófono">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0891B2" stroke-width="2"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/></svg>
+        </button>
+        <button style="width:44px;height:44px;border-radius:50%;background:var(--color-primary-bg);border:none;display:flex;align-items:center;justify-content:center;cursor:pointer" aria-label="Cámara">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0891B2" stroke-width="2"><path d="M23 7l-7 5 7 5V7z"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>
+        </button>
+        <button style="width:44px;height:44px;border-radius:50%;background:#fee2e2;border:none;display:flex;align-items:center;justify-content:center;cursor:pointer" onclick="endConsulta()" aria-label="Colgar">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#dc2626" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="card">
+      <p style="font-size:13px;font-weight:600;margin-bottom:8px">Chat</p>
+      <div id="ec-chat" style="min-height:100px;max-height:260px;overflow-y:auto;display:flex;flex-direction:column;gap:8px;margin-bottom:10px"></div>
+      <div style="display:flex;gap:8px">
+        <input class="inp" id="ec-inp" placeholder="Escribí un mensaje..." style="flex:1" onkeydown="if(event.key==='Enter')ecSend()">
+        <button class="btn-p" style="padding:9px 16px;border-radius:20px;flex-shrink:0" onclick="ecSend()">Enviar</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- DASHBOARD -->
+<div class="view" id="view-dashboard">
+  <div style="display:flex;border-bottom:0.5px solid var(--color-border-tertiary);padding:0 1rem;overflow-x:auto">
+    <button class="dtab act" onclick="dTab('dov',this)">Resumen</button>
+    <button class="dtab" onclick="dTab('dcon',this)">Consultas</button>
+    <button class="dtab" onclick="dTab('dmed',this)">Médicos</button>
+    <button class="dtab" onclick="dTab('dtri',this)">Triage IA</button>
+  </div>
+  <div style="padding:1rem 1.25rem" id="dov">
+    <div style="display:flex;justify-content:flex-end;margin-bottom:10px"><span style="font-size:12px;color:var(--color-text-tertiary);font-variant-numeric:tabular-nums" id="dclock"></span></div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px;margin-bottom:1rem">
+      <div class="metric"><p style="font-size:11px;color:var(--color-text-tertiary);margin-bottom:4px">Consultas hoy</p><p style="font-size:22px;font-weight:600" id="lc">847</p><p style="font-size:11px;color:#16a34a">+12% vs ayer</p></div>
+      <div class="metric"><p style="font-size:11px;color:var(--color-text-tertiary);margin-bottom:4px">Médicos activos</p><p style="font-size:22px;font-weight:600">142</p><p style="font-size:11px;color:var(--color-text-secondary)">de 189</p></div>
+      <div class="metric"><p style="font-size:11px;color:var(--color-text-tertiary);margin-bottom:4px">Espera prom.</p><p style="font-size:22px;font-weight:600">6.2<span style="font-size:12px">min</span></p><p style="font-size:11px;color:#16a34a">-1.4 min</p></div>
+      <div class="metric"><p style="font-size:11px;color:var(--color-text-tertiary);margin-bottom:4px">NPS</p><p style="font-size:22px;font-weight:600">72</p><p style="font-size:11px;color:#16a34a">+3 pts</p></div>
+      <div class="metric"><p style="font-size:11px;color:var(--color-text-tertiary);margin-bottom:4px">Urgencias altas</p><p style="font-size:22px;font-weight:600;color:#dc2626" id="lu">23</p><p style="font-size:11px;color:var(--color-text-secondary)">score 4–5</p></div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px">
+      <div class="card"><p style="font-size:13px;font-weight:600;margin-bottom:10px">Consultas por hora</p><div style="display:flex;align-items:flex-end;gap:2px;height:60px" id="hchart"></div></div>
+      <div class="card"><p style="font-size:13px;font-weight:600;margin-bottom:10px">Urgencias</p><div id="udist"></div></div>
+    </div>
+    <div class="card"><p style="font-size:13px;font-weight:600;margin-bottom:10px">Consultas activas</p><div style="overflow-x:auto"><table style="width:100%;font-size:13px;border-collapse:collapse" id="atbl"></table></div></div>
+  </div>
+  <div style="padding:1rem 1.25rem;display:none" id="dcon">
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px;margin-bottom:1rem">
+      <div class="metric"><p style="font-size:11px;color:var(--color-text-tertiary);margin-bottom:4px">Finalizadas</p><p style="font-size:22px;font-weight:600">784</p></div>
+      <div class="metric"><p style="font-size:11px;color:var(--color-text-tertiary);margin-bottom:4px">En curso</p><p style="font-size:22px;font-weight:600;color:var(--color-primary)">63</p></div>
+      <div class="metric"><p style="font-size:11px;color:var(--color-text-tertiary);margin-bottom:4px">Canceladas</p><p style="font-size:22px;font-weight:600;color:#dc2626">28</p></div>
+      <div class="metric"><p style="font-size:11px;color:var(--color-text-tertiary);margin-bottom:4px">Duración prom.</p><p style="font-size:22px;font-weight:600">14<span style="font-size:12px">min</span></p></div>
+    </div>
+    <div class="card" style="margin-bottom:10px"><p style="font-size:13px;font-weight:600;margin-bottom:10px">Canal</p><div id="cbars"></div></div>
+    <div class="card"><p style="font-size:13px;font-weight:600;margin-bottom:10px">Especialidades</p><div id="sbars"></div></div>
+  </div>
+  <div style="padding:1rem 1.25rem;display:none" id="dmed">
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px;margin-bottom:1rem">
+      <div class="metric"><p style="font-size:11px;color:var(--color-text-tertiary);margin-bottom:4px">Certificados</p><p style="font-size:22px;font-weight:600">12.400</p></div>
+      <div class="metric"><p style="font-size:11px;color:var(--color-text-tertiary);margin-bottom:4px">Online ahora</p><p style="font-size:22px;font-weight:600;color:#16a34a">142</p></div>
+      <div class="metric"><p style="font-size:11px;color:var(--color-text-tertiary);margin-bottom:4px">Rating prom.</p><p style="font-size:22px;font-weight:600">4.7</p></div>
+      <div class="metric"><p style="font-size:11px;color:var(--color-text-tertiary);margin-bottom:4px">Nuevos/mes</p><p style="font-size:22px;font-weight:600">+318</p></div>
+    </div>
+    <div class="card"><p style="font-size:13px;font-weight:600;margin-bottom:10px">Top médicos del día</p><div style="overflow-x:auto"><table style="width:100%;font-size:13px;border-collapse:collapse" id="dtbl"></table></div></div>
+  </div>
+  <div style="padding:1rem 1.25rem;display:none" id="dtri">
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px;margin-bottom:1rem">
+      <div class="metric"><p style="font-size:11px;color:var(--color-text-tertiary);margin-bottom:4px">Triages hoy</p><p style="font-size:22px;font-weight:600">1.203</p></div>
+      <div class="metric"><p style="font-size:11px;color:var(--color-text-tertiary);margin-bottom:4px">Precisión</p><p style="font-size:22px;font-weight:600;color:#16a34a">94.2%</p></div>
+      <div class="metric"><p style="font-size:11px;color:var(--color-text-tertiary);margin-bottom:4px">Tiempo prom.</p><p style="font-size:22px;font-weight:600">1.8<span style="font-size:12px">s</span></p></div>
+      <div class="metric"><p style="font-size:11px;color:var(--color-text-tertiary);margin-bottom:4px">Versión</p><p style="font-size:16px;font-weight:600">v2.4.1</p></div>
+    </div>
+    <div class="card" style="margin-bottom:10px"><p style="font-size:13px;font-weight:600;margin-bottom:10px">Distribución de scores</p><div id="trifull"></div></div>
+    <div class="card"><p style="font-size:13px;font-weight:600;margin-bottom:4px">Alertas del modelo</p><p style="font-size:12px;color:var(--color-text-tertiary);margin-bottom:10px">Confianza menor al 70%</p><div id="malerts"></div></div>
+  </div>
+</div>
+
+<script>
+var user = null;
+var selDoc = null;
+var selCT = 'v';
+var ecInt = null;
+var ecSec = 0;
+var syms = [];
+var intensity = 0;
+var dashOk = false;
+
+var PAISES = [
+  {cod:'AR',nom:'Argentina',cobs:['OSDE','Swiss Medical','Galeno','IOMA','PAMI','Medifé','Accord Salud','Particular']},
+  {cod:'BR',nom:'Brasil',cobs:['SUS','Bradesco Saúde','Amil','SulAmérica','Hapvida','Unimed','Particular']},
+  {cod:'MX',nom:'México',cobs:['IMSS','ISSSTE','Seguro Popular / INSABI','AXA Salud','BUPA México','Particular']},
+  {cod:'CO',nom:'Colombia',cobs:['Sura EPS','Sanitas','Nueva EPS','Coomeva','Compensar','Colsanitas','Particular']},
+  {cod:'CL',nom:'Chile',cobs:['FONASA','Isapre Banmédica','Isapre Cruz Blanca','Isapre Colmena','Isapre Consalud','Particular']},
+  {cod:'PE',nom:'Perú',cobs:['SIS','EsSalud','Rimac Seguros','Pacífico Salud','La Positiva','Particular']},
+  {cod:'VE',nom:'Venezuela',cobs:['IVSS','Seguros Caracas','Mercantil Seguros','La Venezolana','Particular']},
+  {cod:'EC',nom:'Ecuador',cobs:['IESS','Seguros Equinoccial','Hispana de Seguros','Panamericana del Ecuador','Particular']},
+  {cod:'BO',nom:'Bolivia',cobs:['CNS','COSSMIL','La Boliviana Ciacruz','Nacional Seguros','Particular']},
+  {cod:'PY',nom:'Paraguay',cobs:['IPS','Aseguradora del Este','La Consolidada','Particular']},
+  {cod:'UY',nom:'Uruguay',cobs:['BPS','ASSE','Hospital de Clínicas','COSEM','CASMU','Particular']},
+  {cod:'GT',nom:'Guatemala',cobs:['IGSS','Seguros G&T','Aseguradora General','Particular']},
+  {cod:'HN',nom:'Honduras',cobs:['IHSS','Seguros Atlántida','Interamericana de Seguros','Particular']},
+  {cod:'SV',nom:'El Salvador',cobs:['ISSS','IPSFA','SISA Seguros','Particular']},
+  {cod:'NI',nom:'Nicaragua',cobs:['INSS','LAFISE Seguros','Seguros América','Particular']},
+  {cod:'CR',nom:'Costa Rica',cobs:['CCSS','INS Salud','SURA Costa Rica','Particular']},
+  {cod:'PA',nom:'Panamá',cobs:['CSS','ASSA Compañía de Seguros','SURA Panamá','Particular']},
+  {cod:'DO',nom:'República Dominicana',cobs:['SENASA','ARS Humano','ARS Universal','Particular']},
+  {cod:'CU',nom:'Cuba',cobs:['Sistema Nacional de Salud','Particular']},
+  {cod:'PR',nom:'Puerto Rico',cobs:['Medicare','Medicaid','Triple S','MCS Salud','Particular']},
+];
+
+var DOCTORS = [
+  {name:'Dra. María González',esp:'Clínica médica',rating:'4.9',rev:102,status:'Disponible',ini:'MG',col:'#b7e3f5',tc:'#0e7490'},
+  {name:'Dr. Carlos Méndez',esp:'Cardiología',rating:'4.8',rev:88,status:'Disponible',ini:'CM',col:'#dbeafe',tc:'#1d4ed8'},
+  {name:'Dra. Sofía Ramírez',esp:'Pediatría',rating:'4.9',rev:150,status:'Disponible',ini:'SR',col:'#fce7f3',tc:'#be185d'},
+  {name:'Dr. Andrés López',esp:'Dermatología',rating:'4.7',rev:86,status:'Ocupado',ini:'AL',col:'#fef9c3',tc:'#a16207'},
+  {name:'Dra. Valentina Cruz',esp:'Psicología',rating:'4.9',rev:134,status:'Disponible',ini:'VC',col:'#f3e8ff',tc:'#7e22ce'},
+  {name:'Dr. Martín Ríos',esp:'Clínica médica',rating:'4.8',rev:97,status:'Disponible',ini:'MR',col:'#b7e3f5',tc:'#0e7490'},
+];
+
+function esc(s) {
+  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+function toggleTheme() {
+  var html = document.documentElement;
+  var isDark = html.getAttribute('data-theme') === 'dark';
+  html.setAttribute('data-theme', isDark ? 'light' : 'dark');
+  document.getElementById('icon-theme').innerHTML = isDark
+    ? '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>'
+    : '<circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>';
+}
+
+function toggleMenu() {
+  document.getElementById('nav-links').classList.toggle('open');
+}
+
+function showV(v) {
+  document.querySelectorAll('.view').forEach(function(e) { e.classList.remove('active'); });
+  var el = document.getElementById('view-' + v);
+  if (el) { el.classList.add('active'); window.scrollTo(0, 0); }
+  document.getElementById('nav-links').classList.remove('open');
+}
+
+function navTo(v) {
+  if ((v === 'perfil' || v === 'historial' || v === 'especialistas') && !user) { showV('login'); return; }
+  showV(v);
+  document.querySelectorAll('.nav-link').forEach(function(b) { b.classList.remove('act'); });
+  var el = document.getElementById('nl-' + v);
+  if (el) el.classList.add('act');
+  if (v === 'especialistas') renderDocs('Todos');
+  if (v === 'historial') renderHist();
+  if (v === 'dashboard') initDash();
+  if (v === 'perfil') renderPerfil();
+}
+
+function requireAuth(dest) {
+  if (!user) { showV('login'); return; }
+  navTo(dest);
+}
+
+(function initHome() {
+  var el = document.getElementById('home-paises');
+  PAISES.forEach(function(p) {
+    var span = document.createElement('span');
+    span.style.cssText = 'background:var(--color-background-secondary);border:0.5px solid var(--color-border-tertiary);border-radius:20px;padding:5px 12px;font-size:12px;color:var(--color-text-secondary)';
+    span.textContent = p.nom;
+    el.appendChild(span);
+  });
+})();
+
+function loadCob() {
+  var cod = document.getElementById('r-pais').value;
+  var sel = document.getElementById('r-cob');
+  sel.innerHTML = '<option value="">Sin cobertura / Particular</option>';
+  var p = PAISES.find(function(x) { return x.cod === cod; });
+  if (p) p.cobs.forEach(function(c) {
+    var opt = document.createElement('option');
+    opt.textContent = c;
+    sel.appendChild(opt);
+  });
+  document.getElementById('r-cob-num-wrap').style.display = cod ? 'block' : 'none';
+}
+
+function populatePaises() {
+  var sel = document.getElementById('r-pais');
+  sel.innerHTML = '<option value="">Seleccioná tu país</option>';
+  PAISES.forEach(function(p) {
+    var opt = document.createElement('option');
+    opt.value = p.cod;
+    opt.textContent = p.nom;
+    sel.appendChild(opt);
+  });
+}
+
+function rNext(s) {
+  if (s === 1) {
+    if (!document.getElementById('r-nom').value.trim() || !document.getElementById('r-ape').value.trim() || !document.getElementById('r-fec').value || !document.getElementById('r-sex').value) {
+      document.getElementById('e1').style.display = 'block'; return;
+    }
+    document.getElementById('e1').style.display = 'none';
+    document.getElementById('rs1').style.display = 'none';
+    populatePaises(); loadCob();
+    document.getElementById('rs2').style.display = 'block';
+    document.getElementById('reg-prog').style.width = '50%';
+    document.getElementById('reg-lbl').textContent = 'Paso 2 de 4';
+  } else if (s === 2) {
+    if (!document.getElementById('r-pais').value || !document.getElementById('r-ciu').value.trim()) {
+      document.getElementById('e2').style.display = 'block'; return;
+    }
+    document.getElementById('e2').style.display = 'none';
+    document.getElementById('rs2').style.display = 'none';
+    document.getElementById('rs3').style.display = 'block';
+    document.getElementById('reg-prog').style.width = '75%';
+    document.getElementById('reg-lbl').textContent = 'Paso 3 de 4';
+  } else if (s === 3) {
+    document.getElementById('rs3').style.display = 'none';
+    document.getElementById('rs4').style.display = 'block';
+    document.getElementById('reg-prog').style.width = '90%';
+    document.getElementById('reg-lbl').textContent = 'Paso 4 de 4';
+  }
+}
+
+function rBack(s) {
+  for (var i = 1; i <= 4; i++) document.getElementById('rs' + i).style.display = 'none';
+  document.getElementById('rs' + s).style.display = 'block';
+  var pr = {1:'25%', 2:'50%', 3:'75%'};
+  document.getElementById('reg-prog').style.width = pr[s] || '25%';
+  document.getElementById('reg-lbl').textContent = 'Paso ' + s + ' de 4';
+}
+
+function rFinish() {
+  var em = document.getElementById('r-em').value.trim();
+  var pw = document.getElementById('r-pw').value;
+  var pw2 = document.getElementById('r-pw2').value;
+  var ter = document.getElementById('r-ter').checked;
+  var ep = document.getElementById('e4');
+  if (!em || pw.length < 8 || pw !== pw2 || !ter) {
+    ep.style.display = 'block';
+    ep.textContent = !ter ? 'Aceptá los términos para continuar.' : pw !== pw2 ? 'Las contraseñas no coinciden.' : 'Completá todos los campos.';
+    return;
+  }
+  ep.style.display = 'none';
+  var paisObj = PAISES.find(function(p) { return p.cod === document.getElementById('r-pais').value; });
+  user = {
+    nom: document.getElementById('r-nom').value.trim(),
+    ape: document.getElementById('r-ape').value.trim(),
+    em: em,
+    pais: document.getElementById('r-pais').value,
+    paisNom: paisObj ? paisObj.nom : document.getElementById('r-pais').value,
+    ciu: document.getElementById('r-ciu').value.trim(),
+    cob: document.getElementById('r-cob').value || 'Particular',
+    sang: document.getElementById('r-sang').value || 'No especificado',
+    ale: document.getElementById('r-ale').value.trim() || 'Ninguna',
+    cro: document.getElementById('r-cro').value.trim() || 'Ninguna',
+    med: document.getElementById('r-med').value.trim() || 'Ninguna',
+    hist: [],
+  };
+  afterLogin();
+}
+
+function doLogin() {
+  var em = document.getElementById('l-em').value.trim();
+  var pw = document.getElementById('l-pw').value;
+  var err = document.getElementById('e-log');
+  if (!em || !pw) { err.style.display = 'block'; return; }
+  err.style.display = 'none';
+  user = {nom:'Ana',ape:'García',em:em,pais:'AR',paisNom:'Argentina',ciu:'Buenos Aires',cob:'OSDE',sang:'A+',ale:'Penicilina',cro:'Ninguna',med:'Ninguna',hist:[]};
+  afterLogin();
+}
+
+function demoLogin() {
+  user = {nom:'Ana',ape:'García',em:'ana@demo.com',pais:'AR',paisNom:'Argentina',ciu:'Buenos Aires',cob:'OSDE',sang:'A+',ale:'Penicilina',cro:'Ninguna',med:'Ninguna',hist:[]};
+  afterLogin();
+}
+
+function afterLogin() {
+  document.getElementById('nav-auth').style.display = 'none';
+  document.getElementById('nav-user').style.display = 'flex';
+  document.getElementById('nav-av').textContent = (user.nom[0] + user.ape[0]).toUpperCase();
+  document.getElementById('nav-hi').textContent = 'Hola, ' + user.nom;
+  navTo('home');
+}
+
+function logout() {
+  user = null;
+  document.getElementById('nav-auth').style.display = 'flex';
+  document.getElementById('nav-user').style.display = 'none';
+  navTo('home');
+}
+
+function renderPerfil() {
+  if (!user) return;
+  document.getElementById('pav').textContent = (user.nom[0] + user.ape[0]).toUpperCase();
+  document.getElementById('p-nom').textContent = user.nom + ' ' + user.ape;
+  document.getElementById('p-em').textContent = user.em;
+  document.getElementById('p-pais').textContent = user.paisNom;
+  document.getElementById('p-ciu').textContent = user.ciu;
+  document.getElementById('p-cob').textContent = user.cob;
+  document.getElementById('p-sang').textContent = user.sang;
+  document.getElementById('p-ale').textContent = user.ale;
+  document.getElementById('p-cro').textContent = user.cro;
+  document.getElementById('p-med').textContent = user.med;
+}
+
+function renderDocs(f) {
+  var g = document.getElementById('docs-grid');
+  g.innerHTML = '';
+  var list = f === 'Todos' ? DOCTORS : DOCTORS.filter(function(d) { return d.esp === f; });
+  list.forEach(function(d) {
+    var av = d.status === 'Disponible';
+    var card = document.createElement('div');
+    card.className = 'doc-card';
+    card.innerHTML = '<div style="display:flex;align-items:center;gap:10px">'
+      + '<div style="width:46px;height:46px;border-radius:50%;background:' + d.col + ';display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:600;color:' + d.tc + ';flex-shrink:0">' + esc(d.ini) + '</div>'
+      + '<div><p style="font-size:14px;font-weight:600">' + esc(d.name) + '</p><p style="font-size:12px;color:var(--color-text-tertiary)">' + esc(d.esp) + '</p></div></div>'
+      + '<div style="display:flex;justify-content:space-between;align-items:center">'
+      + '<span style="font-size:12px;color:#f59e0b">&#9733; ' + esc(d.rating) + ' <span style="color:var(--color-text-tertiary)">(' + d.rev + ')</span></span>'
+      + '<span style="font-size:11px;font-weight:500;padding:3px 9px;border-radius:12px;background:' + (av ? '#dcfce7' : '#fef9c3') + ';color:' + (av ? '#15803d' : '#a16207') + '">' + esc(d.status) + '</span></div>'
+      + '<button style="width:100%;background:' + (av ? 'var(--color-primary)' : 'var(--color-background-secondary)') + ';color:' + (av ? '#fff' : 'var(--color-text-tertiary)') + ';border:none;border-radius:20px;padding:10px;font-size:13px;cursor:' + (av ? 'pointer' : 'default') + ';font-weight:500;font-family:var(--font-sans)">'
+      + (av ? 'Consultar ahora' : 'No disponible') + '</button>';
+    if (av) {
+      card.querySelector('button').addEventListener('click', (function(doc) {
+        return function() { pickDoc(doc); };
+      })(d));
+    }
+    g.appendChild(card);
+  });
+}
+
+function fDocs(f, el) {
+  document.querySelectorAll('.tab-pill').forEach(function(b) { b.classList.remove('act'); });
+  el.classList.add('act');
+  renderDocs(f);
+}
+
+function pickDoc(d) {
+  selDoc = d;
+  document.getElementById('c-av').textContent = d.ini;
+  document.getElementById('c-av').style.background = d.col;
+  document.getElementById('c-av').style.color = d.tc;
+  document.getElementById('c-nom').textContent = d.name;
+  document.getElementById('c-esp').textContent = d.esp;
+  document.getElementById('c-rat').textContent = '★ ' + d.rating;
+  showV('consulta');
+}
+
+function sCT(t) {
+  selCT = t;
+  ['v','c','o'].forEach(function(x) { document.getElementById('ct-' + x).classList.toggle('sel', x === t); });
+}
+
+function startConsulta() {
+  if (!user) { showV('login'); return; }
+  document.getElementById('ec-nom').textContent = selDoc.name;
+  document.getElementById('ec-esp').textContent = selDoc.esp;
+  var chat = document.getElementById('ec-chat');
+  chat.innerHTML = '';
+  var msg = document.createElement('div');
+  msg.className = 'chat-bot';
+  msg.textContent = 'Hola ' + user.nom + ', soy ' + selDoc.name + '. ¿Cómo puedo ayudarte hoy?';
+  chat.appendChild(msg);
+  ecSec = 0;
+  if (ecInt) clearInterval(ecInt);
+  ecInt = setInterval(function() {
+    ecSec++;
+    var m = Math.floor(ecSec / 60), s = ecSec % 60;
+    document.getElementById('ec-timer').textContent = (m < 10 ? '0' : '') + m + ':' + (s < 10 ? '0' : '') + s;
+  }, 1000);
+  showV('en-consulta');
+}
+
+function ecSend() {
+  var inp = document.getElementById('ec-inp');
+  var msg = inp.value.trim();
+  if (!msg) return;
+  var chat = document.getElementById('ec-chat');
+  var umsg = document.createElement('div');
+  umsg.className = 'chat-user';
+  umsg.style.alignSelf = 'flex-end';
+  umsg.textContent = msg;
+  chat.appendChild(umsg);
+  inp.value = '';
+  chat.scrollTop = chat.scrollHeight;
+  var resps = ['Entendido. ¿Desde cuándo tenés esos síntomas?','¿Tomaste algún medicamento?','Revisando tu historial. Dame un momento.','Gracias. Te voy a preparar las indicaciones.','Perfecto, enseguida te genero la receta.'];
+  setTimeout(function() {
+    var bmsg = document.createElement('div');
+    bmsg.className = 'chat-bot';
+    bmsg.textContent = resps[Math.floor(Math.random() * resps.length)];
+    chat.appendChild(bmsg);
+    chat.scrollTop = chat.scrollHeight;
+  }, 900);
+}
+
+function endConsulta() {
+  if (ecInt) clearInterval(ecInt);
+  var mins = Math.ceil(ecSec / 60) || 1;
+  var now = new Date().toLocaleDateString('es-AR');
+  var tipo = selCT === 'v' ? 'Video' : selCT === 'c' ? 'Chat' : 'Voz';
+  if (user) user.hist.unshift({doc: selDoc.name, esp: selDoc.esp, fecha: now, mins: mins, tipo: tipo});
+  navTo('historial');
+}
+
+function renderHist() {
+  var el = document.getElementById('hist-content');
+  if (!user || !user.hist || !user.hist.length) {
+    el.innerHTML = '<div class="card" style="text-align:center;padding:2rem"><p style="font-size:14px;color:var(--color-text-secondary);margin-bottom:10px">No tenés consultas registradas aún.</p><button class="btn-p" onclick="navTo(\'especialistas\')">Hacer mi primera consulta</button></div>';
+    return;
+  }
+  el.innerHTML = '';
+  user.hist.forEach(function(h) {
+    var card = document.createElement('div');
+    card.className = 'card';
+    card.style.marginBottom = '10px';
+    card.innerHTML = '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><p style="font-size:14px;font-weight:600">' + esc(h.esp) + '</p><span style="font-size:12px;color:var(--color-text-tertiary)">' + esc(h.fecha) + '</span></div>'
+      + '<p style="font-size:13px;color:var(--color-text-secondary)">Médico: ' + esc(h.doc) + '</p>'
+      + '<p style="font-size:13px;color:var(--color-text-secondary)">Duración: ' + h.mins + ' min · ' + esc(h.tipo) + '</p>'
+      + '<div style="margin-top:8px;display:flex;gap:8px"><span class="badge bg">Resumen IA generado</span><span class="badge bgreen">Finalizada</span></div>';
+    el.appendChild(card);
+  });
+}
+
+function tSym(btn, s) {
+  if (btn.classList.contains('sel')) { btn.classList.remove('sel'); syms = syms.filter(function(x) { return x !== s; }); }
+  else { btn.classList.add('sel'); syms.push(s); }
+}
+
+function setInt(v) {
+  intensity = v;
+  for (var i = 1; i <= 5; i++) document.getElementById('ib' + i).classList.remove('sel');
+  document.getElementById('ib' + v).classList.add('sel');
+  var lbls = ['','Muy leve','Leve','Moderado','Intenso','Muy intenso'];
+  document.getElementById('ilabel').textContent = lbls[v];
+}
+
+function tGoS(n) {
+  for (var i = 1; i <= 4; i++) document.getElementById('ts' + i).style.display = 'none';
+  document.getElementById('ts' + n).style.display = 'block';
+  updateSD(n);
+}
+
+function updateSD(a) {
+  for (var i = 1; i <= 3; i++) {
+    var el = document.getElementById('sd' + i);
+    if (i < a) { el.style.background = 'var(--color-primary-bg)'; el.style.color = 'var(--color-primary)'; }
+    else if (i === a) { el.style.background = 'var(--color-primary)'; el.style.color = '#fff'; }
+    else { el.style.background = 'var(--color-background-secondary)'; el.style.color = 'var(--color-text-tertiary)'; }
+  }
+  var r = document.getElementById('sd4');
+  r.style.background = a === 4 ? 'var(--color-primary)' : 'var(--color-background-secondary)';
+  r.style.color = a === 4 ? '#fff' : 'var(--color-text-tertiary)';
+}
+
+function tgo2() {
+  if (syms.length === 0 && !document.getElementById('tfree').value.trim()) {
+    document.getElementById('te1').style.display = 'block'; return;
+  }
+  document.getElementById('te1').style.display = 'none';
+  tGoS(2);
+}
+
+function tgo3() {
+  if (!document.querySelector('input[name="ttiempo"]:checked')) {
+    document.getElementById('te2').style.display = 'block'; return;
+  }
+  document.getElementById('te2').style.display = 'none';
+  tGoS(3);
+}
+
+function tCalc() {
+  if (!intensity) { document.getElementById('te3').style.display = 'block'; return; }
+  document.getElementById('te3').style.display = 'none';
+  tGoS(4);
+  var proc = document.getElementById('tproc');
+  proc.style.display = 'block';
+  setTimeout(function() { document.getElementById('tpbar').style.width = '100%'; }, 50);
+  setTimeout(function() { proc.style.display = 'none'; tShowRes(); }, 1800);
+}
+
+function tShowRes() {
+  var urgent = ['Dolor de pecho','Dificultad para respirar','Pérdida de conciencia'];
+  var hasU = syms.some(function(s) { return urgent.indexOf(s) >= 0; });
+  var t = document.querySelector('input[name="ttiempo"]:checked').value;
+  var sc = intensity;
+  if (hasU) sc = Math.max(sc, 4);
+  if (t === 'horas' && intensity >= 3) sc = Math.min(sc + 1, 5);
+  var cols = {1:'#16a34a',2:'#65a30d',3:'#ca8a04',4:'#ea580c',5:'#dc2626'};
+  var lbls = {1:'No urgente',2:'Baja urgencia',3:'Urgencia moderada',4:'Urgencia alta',5:'Urgencia crítica'};
+  var specMap = {
+    'Dolor de pecho':'Cardiología','Dificultad para respirar':'Neumonología','Pérdida de conciencia':'Neurología',
+    'Erupciones en la piel':'Dermatología','Dolor abdominal':'Gastroenterología','Náuseas o vómitos':'Gastroenterología',
+    'Mareos':'Neurología','Dolor de cabeza':'Neurología','Dolor de garganta':'Clínica médica',
+    'Fiebre':'Clínica médica','Tos':'Clínica médica'
+  };
+  var spec = 'Clínica médica';
+  if (hasU) {
+    var us = syms.find(function(s) { return urgent.indexOf(s) >= 0; });
+    spec = specMap[us] || spec;
+  } else if (syms.length > 0 && specMap[syms[0]]) {
+    spec = specMap[syms[0]];
+  }
+  var evals = {
+    1:'Los síntomas no presentan signos de alarma. Observación y consulta de seguimiento si persisten.',
+    2:'Cuadro de baja complejidad. Consulta en las próximas 24–48 horas.',
+    3:'Intensidad moderada. Se recomienda consulta médica hoy.',
+    4:'Alta intensidad. Consulta urgente en las próximas horas.',
+    5:'Síntomas críticos. Consulta de emergencia inmediata.'
+  };
+  var pct = Math.round(sc / 5 * 100);
+  document.getElementById('turg').innerHTML = '<p style="font-size:12px;color:var(--color-text-tertiary);margin-bottom:6px">Score de urgencia</p>'
+    + '<div style="display:flex;align-items:baseline;gap:8px;margin-bottom:10px"><span style="font-size:40px;font-weight:700;color:' + cols[sc] + '">' + sc + '</span><span style="font-size:14px;color:' + cols[sc] + ';font-weight:600">/ 5 — ' + lbls[sc] + '</span></div>'
+    + '<div style="background:var(--color-background-secondary);border-radius:4px;height:8px;overflow:hidden"><div style="width:' + pct + '%;height:8px;background:' + cols[sc] + ';border-radius:4px;transition:width .6s ease"></div></div>';
+  document.getElementById('tspec').textContent = spec;
+  document.getElementById('teval').textContent = evals[sc];
+  document.getElementById('tres').style.display = 'block';
+  updateSD(4);
+}
+
+function tReset() {
+  syms = []; intensity = 0;
+  document.querySelectorAll('.sym-btn').forEach(function(b) { b.classList.remove('sel'); });
+  document.querySelectorAll('input[name="ttiempo"]').forEach(function(r) { r.checked = false; });
+  document.getElementById('tfree').value = '';
+  document.getElementById('ilabel').textContent = 'Seleccioná un valor';
+  document.getElementById('tres').style.display = 'none';
+  document.getElementById('tpbar').style.width = '0%';
+  tGoS(1);
+}
+
+function dTab(id, el) {
+  ['dov','dcon','dmed','dtri'].forEach(function(t) { document.getElementById(t).style.display = 'none'; });
+  document.querySelectorAll('.dtab').forEach(function(b) { b.classList.remove('act'); });
+  document.getElementById(id).style.display = 'block';
+  el.classList.add('act');
+}
+
+function makeBar(pct, color, height) {
+  height = height || 6;
+  return '<div style="flex:1;height:' + height + 'px;background:var(--color-background-secondary);border-radius:3px;overflow:hidden"><div style="width:' + pct + '%;height:' + height + 'px;background:' + color + ';border-radius:3px"></div></div>';
+}
+
+function initDash() {
+  if (dashOk) return; dashOk = true;
+  setInterval(function() {
+    var c = parseInt(document.getElementById('lc').textContent.replace('.',''));
+    document.getElementById('lc').textContent = (c + Math.floor(Math.random() * 2)).toLocaleString('es-AR');
+  }, 4000);
+  setInterval(function() {
+    var d = new Date();
+    document.getElementById('dclock').textContent = d.toLocaleTimeString('es-AR', {hour:'2-digit',minute:'2-digit',second:'2-digit'});
+  }, 1000);
+
+  var hd = [4,2,3,5,4,8,18,32,45,52,61,58,72,68,74,81,76,69,63,55,44,36,22,14];
+  var hc = document.getElementById('hchart');
+  var mx = Math.max.apply(null, hd), now = new Date().getHours();
+  hd.forEach(function(v, i) {
+    var b = document.createElement('div');
+    b.style.cssText = 'flex:1;border-radius:2px 2px 0 0;background:var(--color-primary);opacity:' + (i === now ? '1' : '0.35') + ';height:' + Math.round(v / mx * 56) + 'px';
+    hc.appendChild(b);
+  });
+
+  var ud = document.getElementById('udist');
+  [{l:'Score 1',v:38,c:'#16a34a'},{l:'Score 2',v:29,c:'#65a30d'},{l:'Score 3',v:21,c:'#ca8a04'},{l:'Score 4',v:9,c:'#ea580c'},{l:'Score 5',v:3,c:'#dc2626'}].forEach(function(r) {
+    ud.innerHTML += '<div style="display:flex;align-items:center;gap:6px;margin-bottom:7px"><span style="font-size:11px;width:52px;color:var(--color-text-secondary)">' + r.l + '</span>' + makeBar(r.v, r.c, 12) + '<span style="font-size:11px;width:28px;text-align:right;color:var(--color-text-secondary)">' + r.v + '%</span></div>';
+  });
+
+  var at = document.getElementById('atbl');
+  at.innerHTML = '<tr style="font-size:11px;color:var(--color-text-tertiary)"><td style="padding:4px 6px">Paciente</td><td style="padding:4px 6px">Especialidad</td><td style="padding:4px 6px">Canal</td><td style="padding:4px 6px">Urgencia</td></tr>';
+  [['P. García','Cardiología','Video','4'],['M. Torres','Clínica médica','Chat','2'],['L. Rodríguez','Dermatología','Video','1'],['A. Martínez','Neurología','Voz','3']].forEach(function(r) {
+    var uc = r[3] >= '4' ? 'br' : r[3] === '3' ? 'ba' : 'bgreen';
+    at.innerHTML += '<tr style="border-top:0.5px solid var(--color-border-tertiary)"><td style="padding:7px 6px">' + r[0] + '</td><td style="padding:7px 6px;color:var(--color-text-secondary)">' + r[1] + '</td><td style="padding:7px 6px"><span class="badge bb">' + r[2] + '</span></td><td style="padding:7px 6px"><span class="badge ' + uc + '">' + r[3] + '/5</span></td></tr>';
+  });
+
+  var cb = document.getElementById('cbars');
+  [{l:'Video',v:68},{l:'Chat',v:22},{l:'Voz',v:10}].forEach(function(r) {
+    cb.innerHTML += '<div style="display:flex;align-items:center;gap:8px;margin-bottom:8px"><span style="font-size:12px;width:36px;color:var(--color-text-secondary)">' + r.l + '</span>' + makeBar(r.v, 'var(--color-primary)') + '<span style="font-size:12px;width:28px;text-align:right;color:var(--color-text-secondary)">' + r.v + '%</span></div>';
+  });
+
+  var sb = document.getElementById('sbars');
+  [{l:'Clínica médica',v:31},{l:'Pediatría',v:18},{l:'Psicología',v:15},{l:'Dermatología',v:12},{l:'Cardiología',v:9}].forEach(function(r) {
+    sb.innerHTML += '<div style="display:flex;align-items:center;gap:8px;margin-bottom:8px"><span style="font-size:12px;width:110px;color:var(--color-text-secondary)">' + r.l + '</span>' + makeBar(Math.min(r.v * 2.8, 100), 'var(--color-primary)') + '<span style="font-size:12px;width:28px;text-align:right;color:var(--color-text-secondary)">' + r.v + '%</span></div>';
+  });
+
+  var dt = document.getElementById('dtbl');
+  dt.innerHTML = '<tr style="font-size:11px;color:var(--color-text-tertiary)"><td style="padding:4px 6px">Médico</td><td style="padding:4px 6px">Especialidad</td><td style="padding:4px 6px">País</td><td style="padding:4px 6px">Consultas</td><td style="padding:4px 6px">Estado</td></tr>';
+  [['Dra. Silva','Cardiología','AR',34,'Online'],['Dr. Mendes','Clínica médica','BR',31,'Online'],['Dra. Reyes','Pediatría','MX',28,'Online'],['Dr. Castro','Neurología','CO',25,'Ocupado']].forEach(function(r) {
+    var sc = r[4] === 'Online' ? 'bgreen' : r[4] === 'Ocupado' ? 'ba' : 'br';
+    dt.innerHTML += '<tr style="border-top:0.5px solid var(--color-border-tertiary)"><td style="padding:7px 6px;font-weight:500">' + r[0] + '</td><td style="padding:7px 6px;color:var(--color-text-secondary)">' + r[1] + '</td><td style="padding:7px 6px;color:var(--color-text-secondary)">' + r[2] + '</td><td style="padding:7px 6px">' + r[3] + '</td><td style="padding:7px 6px"><span class="badge ' + sc + '">' + r[4] + '</span></td></tr>';
+  });
+
+  var tf = document.getElementById('trifull');
+  [{l:'Score 1 — No urgente',v:38,c:'#16a34a'},{l:'Score 2 — Baja',v:29,c:'#65a30d'},{l:'Score 3 — Moderada',v:21,c:'#ca8a04'},{l:'Score 4 — Alta',v:9,c:'#ea580c'},{l:'Score 5 — Crítica',v:3,c:'#dc2626'}].forEach(function(r) {
+    tf.innerHTML += '<div style="display:flex;align-items:center;gap:8px;margin-bottom:8px"><span style="font-size:12px;width:130px;color:var(--color-text-secondary)">' + r.l + '</span>' + makeBar(r.v, r.c, 14) + '<span style="font-size:12px;width:38px;text-align:right;color:var(--color-text-secondary)">' + Math.round(1203 * r.v / 100) + '</span></div>';
+  });
+
+  var ma = document.getElementById('malerts');
+  [{id:'T-1841',s:'Dolor abdominal + náuseas',c:61,sc:3},{id:'T-1798',s:'Mareos + visión borrosa',c:58,sc:4},{id:'T-1712',s:'Fatiga + dolor de cabeza',c:65,sc:2}].forEach(function(a) {
+    var uc = a.sc >= 4 ? 'br' : a.sc === 3 ? 'ba' : 'bgreen';
+    ma.innerHTML += '<div style="display:flex;align-items:center;gap:8px;padding:8px 0;border-top:0.5px solid var(--color-border-tertiary)"><span style="font-size:11px;color:var(--color-text-tertiary);width:52px">' + a.id + '</span><span style="font-size:13px;flex:1">' + a.s + '</span><span style="font-size:12px;color:#ca8a04;width:36px">' + a.c + '%</span><span class="badge ' + uc + '">' + a.sc + '/5</span></div>';
+  });
+}
+</script>
+</body>
+</html>
